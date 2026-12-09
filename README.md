@@ -1,0 +1,73 @@
+# YIERBUBU IME
+
+Windows 拼音输入法，与桌宠仓库 [YIERBUBU](https://github.com/yangxiaotong2000/YIERBUBU) **同级独立仓库**；可联动桌宠，但安装/更新**不会修改**原桌宠。
+
+## 功能
+
+- TSF + **librime** + 雾凇词库（schema `yierbubu`）
+- 横向候选条（贴光标，类似微软拼音）
+- Shift 中英；Shift+字母 / Caps 临时英文大小写
+- 中文标点；小键盘数字/运算符
+- 用户词库记频（`%APPDATA%\YIERBUBU-ime`）
+
+## 直接安装
+
+仓库已附带安装包（若存在）：
+
+`installer\output\YIERBUBU-ime-Setup-0.1.0.exe`
+
+双击即可安装输入法 + 联动桌宠副本到 `%LOCALAPPDATA%\YIERBUBU-ime\`。
+
+装完后：关掉旧窗口 → Win+Space → **YIERBUBU** → 输入 `nihao` + 空格。
+
+## 自己打包 EXE
+
+在 Windows 上：
+
+1. 安装 [VS 2022 C++](https://visualstudio.microsoft.com/)、[CMake](https://cmake.org/)、[7-Zip](https://www.7-zip.org/)、[Inno Setup 6](https://jrsoftware.org/isinfo.php)  
+   （Inno：`winget install JRSoftware.InnoSetup`）
+2. 克隆本仓库后执行：
+
+```powershell
+cd YIERBUBU-ime
+powershell -ExecutionPolicy Bypass -File .\scripts\pack_installer.ps1
+```
+
+会先编译 IME，再打出：
+
+`installer\output\YIERBUBU-ime-Setup-0.1.0.exe`
+
+只要更新代码后重新跑这一条即可。
+
+## 开发机脚本安装（不打包）
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+自检：`.\scripts\doctor.ps1`  
+卸载：`.\scripts\unregister.ps1`  
+仅重装联动桌宠：`.\scripts\install_pet.ps1`
+
+## 目录
+
+| 路径 | 说明 |
+|------|------|
+| `engine/` | RimeEngine / PetBridge |
+| `tsf/` | Text Service DLL |
+| `ui/` | 候选窗 |
+| `rime_data/` | schema + 雾凇 cn_dicts |
+| `pet/` | 桌宠源码快照 + `bin\yierbubu.exe`（见 `pet/COMPANION.md`） |
+| `installer/` | Inno Setup 脚本；产物在 `installer\output\` |
+| `scripts/` | install / build / register / pack_installer / doctor |
+| `tools/` | register_host / rime_smoke |
+
+## 与桌宠
+
+| 位置 | 角色 |
+|------|------|
+| [YIERBUBU](https://github.com/yangxiaotong2000/YIERBUBU) | **原桌宠**主仓库，IME 不会改它 |
+| 本仓库 `pet\` | 联动用副本（源码 + 预置 exe） |
+| `%LOCALAPPDATA%\YIERBUBU-ime\pet` | 安装后的联动运行目录 |
+
+词库来自 [雾凇拼音](https://github.com/iDvel/rime-ice)（GPL-3.0）。

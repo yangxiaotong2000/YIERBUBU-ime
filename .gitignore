@@ -1,0 +1,42 @@
+# Build
+**/target/
+**/build/
+**/out/
+**/bin/
+**/obj/
+**/.vs/
+**/x64/
+**/Debug/
+**/Release/
+*.user
+*.suo
+*.pdb
+*.ilk
+
+# Rime / deps
+**/third_party/
+**/deps/
+*.dll
+*.lib
+*.exp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Packages
+*.msi
+*.exe
+!installer/output/*.exe
+!pet/bin/yierbubu.exe
+!pet/bin/
+installer/payload/
+installer/icon.ico
+node_modules/
+# Companion pet: keep snapshot sources; ignore local npm build junk if any
+pet/node_modules/
+pet/target/
+pet/dist/

@@ -1,0 +1,13 @@
+# Rime dictionary for YIERBUBU IME
+# Uses 雾凇拼音 open dictionaries (GPL-3.0 via iDvel/rime-ice)
+# encoding: utf-8
+
+---
+name: yierbubu
+version: "0.1"
+import_tables:
+  - cn_dicts/8105
+  - cn_dicts/base
+  - cn_dicts/ext
+  # - cn_dicts/tencent   # optional large lexicon; slower first deploy
+...
