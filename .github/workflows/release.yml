@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # windows-2022 has VS 17 2022 for the CMake Visual Studio generator.
+    runs-on: windows-2022
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,6 +36,11 @@ jobs:
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "VERSION=$v"
 
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Install 7-Zip and Inno Setup
         shell: pwsh
         run: |
@@ -51,6 +57,7 @@ jobs:
           if (-not $iscc) { throw 'ISCC.exe not found after innosetup install' }
           Write-Host "ISCC=$iscc"
           Write-Host "7z=$((Get-Command 7z).Source)"
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
 
       - name: Build IME + pack Setup EXE
         shell: pwsh
