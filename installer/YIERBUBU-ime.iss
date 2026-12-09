@@ -1,8 +1,11 @@
 ; YIERBUBU IME + companion pet — per-user installer (does not modify original YIERBUBU).
+; Override version from CI: ISCC /DMyAppVersion=1.2.3
 #define MyAppName "YIERBUBU IME"
+#ifndef MyAppVersion
 #define MyAppVersion "0.1.0"
+#endif
 #define MyAppPublisher "YIERBUBU"
-#define MyAppURL "https://github.com/"
+#define MyAppURL "https://github.com/yangxiaotong2000/YIERBUBU-ime"
 #define PayloadDir "payload"
 
 [Setup]

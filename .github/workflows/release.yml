@@ -1,0 +1,98 @@
+name: Release Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional version for artifact naming (e.g. 0.1.1, without v)'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = ''
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          } elseif ('${{ inputs.release_tag }}') {
+            $v = '${{ inputs.release_tag }}'.Trim().TrimStart('v')
+          }
+          if (-not $v) { $v = '0.0.0-ci' }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "VERSION=$v"
+
+      - name: Install 7-Zip and Inno Setup
+        shell: pwsh
+        run: |
+          choco install 7zip.install innosetup -y --no-progress
+          $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' +
+                       [System.Environment]::GetEnvironmentVariable('Path','User')
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+            throw '7z not on PATH after install'
+          }
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found after innosetup install' }
+          Write-Host "ISCC=$iscc"
+          Write-Host "7z=$((Get-Command 7z).Source)"
+
+      - name: Build IME + pack Setup EXE
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\scripts\pack_installer.ps1 -Version '${{ steps.ver.outputs.version }}'
+
+      - name: Collect installer and checksum
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem 'installer\output\YIERBUBU-ime-Setup-*.exe' |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $setup) { throw 'Setup EXE not found' }
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item $setup.FullName "release-assets\$($setup.Name)"
+          $hash = (Get-FileHash "release-assets\$($setup.Name)" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($setup.Name)" | Set-Content -Encoding ascii 'release-assets\SHA256SUMS-windows.txt'
+          Get-ChildItem release-assets
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yierbubu-ime-windows-x64-setup
+          path: release-assets/*
+
+  publish:
+    name: Publish GitHub Release
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: yierbubu-ime-windows-x64-setup
+          path: final-assets
+
+      - name: List release assets
+        run: find final-assets -type f -print
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: final-assets/*

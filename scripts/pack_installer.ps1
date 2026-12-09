@@ -1,5 +1,8 @@
 #Requires -Version 5.1
 # Stage payload from latest build dist* + pet, then compile Inno Setup installer EXE.
+param(
+  [string]$Version = ""
+)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $InstallerDir = Join-Path $Root "installer"
@@ -83,7 +86,13 @@ if (Test-Path $iconSrc) { Copy-Item -Force $iconSrc $iconDst }
 Write-Host "Compiling installer..."
 Push-Location $InstallerDir
 try {
-  & $iscc "YIERBUBU-ime.iss"
+  $isccArgs = @("YIERBUBU-ime.iss")
+  if ($Version) {
+    $ver = $Version.Trim().TrimStart('v', 'V')
+    $isccArgs += "/DMyAppVersion=$ver"
+    Write-Host "Version override: $ver"
+  }
+  & $iscc @isccArgs
   if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
 } finally {
   Pop-Location

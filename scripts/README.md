@@ -4,6 +4,7 @@
 |------|------|
 | `install.ps1` | 一键：构建 + 注册 + 联动桌宠（推荐） |
 | `install_pet.ps1` | 仅安装 `pet\` 副本到 `%LOCALAPPDATA%\YIERBUBU-ime\pet`（不动原桌宠） |
+| `pack_installer.ps1` | 本机打 Setup EXE；CI 见 `.github/workflows/release.yml` |
 | `build.ps1` | 仅编译到 `build\dist2` |
 | `register.ps1` | 注册 `build\dist2\yierbubu_ime.dll`（可 UAC） |
 | `unregister.ps1` | 卸载 |

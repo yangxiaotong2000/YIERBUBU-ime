@@ -22,22 +22,34 @@ Windows 拼音输入法，与桌宠仓库 [YIERBUBU](https://github.com/yangxiao
 
 ## 自己打包 EXE
 
-在 Windows 上：
+### GitHub Actions（推荐，和桌宠一样）
 
-1. 安装 [VS 2022 C++](https://visualstudio.microsoft.com/)、[CMake](https://cmake.org/)、[7-Zip](https://www.7-zip.org/)、[Inno Setup 6](https://jrsoftware.org/isinfo.php)  
-   （Inno：`winget install JRSoftware.InnoSetup`）
-2. 克隆本仓库后执行：
+与 [YIERBUBU](https://github.com/yangxiaotong2000/YIERBUBU) 相同：在云端打 Windows 安装包。
+
+- **打 tag 发 Release：**
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+Actions 会编译并上传 `YIERBUBU-ime-Setup-*.exe` 到该 tag 的 Release。
+
+- **手动跑一次：** 仓库 → Actions → **Release Installer** → Run workflow
+
+### 本机打包
+
+1. 安装 VS 2022 C++、CMake、7-Zip、Inno Setup 6（`winget install JRSoftware.InnoSetup`）
+2. 执行：
 
 ```powershell
 cd YIERBUBU-ime
 powershell -ExecutionPolicy Bypass -File .\scripts\pack_installer.ps1
+# 可选指定版本：
+# powershell -ExecutionPolicy Bypass -File .\scripts\pack_installer.ps1 -Version 0.1.1
 ```
 
-会先编译 IME，再打出：
-
-`installer\output\YIERBUBU-ime-Setup-0.1.0.exe`
-
-只要更新代码后重新跑这一条即可。
+产物：`installer\output\YIERBUBU-ime-Setup-*.exe`
 
 ## 开发机脚本安装（不打包）
 
