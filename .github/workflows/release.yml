@@ -55,7 +55,7 @@ jobs:
       - name: Build IME + pack Setup EXE
         shell: pwsh
         run: |
-          powershell -ExecutionPolicy Bypass -File .\scripts\pack_installer.ps1 -Version '${{ steps.ver.outputs.version }}'
+          & .\scripts\pack_installer.ps1 -Version '${{ steps.ver.outputs.version }}'
 
       - name: Collect installer and checksum
         shell: pwsh

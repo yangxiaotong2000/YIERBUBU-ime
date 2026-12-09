@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 # Stage payload from latest build dist* + pet, then compile Inno Setup installer EXE.
 param(
   [string]$Version = ""
@@ -41,7 +41,7 @@ if (-not $iscc) {
 
 $dist = Find-LatestDist
 if (-not $dist) {
-  Write-Host "No build found — running build.ps1..."
+  Write-Host "No build found - running build.ps1..."
   & (Join-Path $PSScriptRoot "build.ps1")
   $dist = Find-LatestDist
 }
