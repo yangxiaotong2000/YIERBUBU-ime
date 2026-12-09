@@ -1,15 +1,10 @@
 name: Release Installer
 
+# Only pack when a version tag is pushed (e.g. git tag v0.1.1 && git push origin v0.1.1).
 on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: 'Optional version for artifact naming (e.g. 0.1.1, without v)'
-        type: string
-        default: ''
 
 permissions:
   contents: write
@@ -26,13 +21,8 @@ jobs:
         id: ver
         shell: pwsh
         run: |
-          $v = ''
-          if ($env:GITHUB_REF -like 'refs/tags/v*') {
-            $v = $env:GITHUB_REF_NAME.TrimStart('v')
-          } elseif ('${{ inputs.release_tag }}') {
-            $v = '${{ inputs.release_tag }}'.Trim().TrimStart('v')
-          }
-          if (-not $v) { $v = '0.0.0-ci' }
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          if (-not $v) { throw "Expected tag ref like v0.1.1, got $($env:GITHUB_REF)" }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "VERSION=$v"
 
@@ -86,7 +76,6 @@ jobs:
   publish:
     name: Publish GitHub Release
     needs: build-windows
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Download installer artifact

@@ -20,11 +20,9 @@ Windows 拼音输入法，与桌宠仓库 [YIERBUBU](https://github.com/yangxiao
 
 ## 自己打包 EXE
 
-### GitHub Actions（推荐，和桌宠一样）
+### GitHub Actions（推荐）
 
-与 [YIERBUBU](https://github.com/yangxiaotong2000/YIERBUBU) 相同：在云端打 Windows 安装包。
-
-- **打 tag 发 Release：**
+**仅**在 push `v*` tag 时触发打包并发 Release（无手动 workflow）：
 
 ```bash
 git tag v0.1.1
@@ -32,8 +30,6 @@ git push origin v0.1.1
 ```
 
 Actions 会编译并上传 `YIERBUBU-ime-Setup-*.exe` 到该 tag 的 Release。
-
-- **手动跑一次：** 仓库 → Actions → **Release Installer** → Run workflow
 
 ### 本机打包
 
