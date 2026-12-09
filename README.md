@@ -12,9 +12,7 @@ Windows 拼音输入法，与桌宠仓库 [YIERBUBU](https://github.com/yangxiao
 
 ## 直接安装
 
-仓库已附带安装包（若存在）：
-
-`installer\output\YIERBUBU-ime-Setup-0.1.0.exe`
+从 [Releases](https://github.com/yangxiaotong2000/YIERBUBU-ime/releases) 下载 `YIERBUBU-ime-Setup-*.exe`（由 GitHub Actions 打包，仓库内不提交 exe）。
 
 双击即可安装输入法 + 联动桌宠副本到 `%LOCALAPPDATA%\YIERBUBU-ime\`。
 
@@ -69,7 +67,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 | `tsf/` | Text Service DLL |
 | `ui/` | 候选窗 |
 | `rime_data/` | schema + 雾凇 cn_dicts |
-| `pet/` | 桌宠源码快照 + `bin\yierbubu.exe`（见 `pet/COMPANION.md`） |
+| `pet/` | 桌宠源码快照（exe 打包时从 YIERBUBU Release 拉取，见 `pet/COMPANION.md`） |
 | `installer/` | Inno Setup 脚本；产物在 `installer\output\` |
 | `scripts/` | install / build / register / pack_installer / doctor |
 | `tools/` | register_host / rime_smoke |

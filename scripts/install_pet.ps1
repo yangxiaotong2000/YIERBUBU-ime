@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 # Install the companion pet bundled under YIERBUBU-ime\pet (does NOT modify YIERBUBU-src).
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
@@ -12,6 +12,14 @@ Write-Host "=== YIERBUBU companion pet ==="
 
 function Find-ExistingPetProcess {
   Get-Process -Name "yierbubu" -ErrorAction SilentlyContinue | Select-Object -First 1
+}
+
+if (-not (Test-Path $BundledExe)) {
+  try {
+    & (Join-Path $PSScriptRoot "fetch_pet.ps1") -OutFile $BundledExe
+  } catch {
+    Write-Warning "fetch_pet.ps1 failed: $_"
+  }
 }
 
 if (-not (Test-Path $BundledExe)) {
@@ -31,8 +39,7 @@ if (-not (Test-Path $BundledExe)) {
 }
 
 if (-not (Test-Path $BundledExe)) {
-  Write-Warning "No pet exe found under pet\bin or known install paths."
-  Write-Warning "Place yierbubu.exe at: $PetSrc\bin\yierbubu.exe"
+  Write-Warning "No pet exe found. Run scripts\fetch_pet.ps1 or install YIERBUBU."
   Write-Warning "IME will still install; pet linkage skipped."
   return
 }

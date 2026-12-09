@@ -27,16 +27,16 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# Packages
+# Binary artifacts — built by CI / pack_installer, never commit
 *.msi
 *.exe
-!installer/output/*.exe
-!pet/bin/yierbubu.exe
-!pet/bin/
+installer/output/
 installer/payload/
 installer/icon.ico
+
+# Companion pet local npm / fetched exe
 node_modules/
-# Companion pet: keep snapshot sources; ignore local npm build junk if any
 pet/node_modules/
 pet/target/
 pet/dist/
+pet/bin/

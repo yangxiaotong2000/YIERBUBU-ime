@@ -49,6 +49,9 @@ if (-not $dist) { Write-Error "yierbubu_ime.dll not found after build." }
 
 $petSrc = Join-Path $Root "pet\bin\yierbubu.exe"
 if (-not (Test-Path $petSrc)) {
+  & (Join-Path $PSScriptRoot "fetch_pet.ps1") -OutFile $petSrc
+}
+if (-not (Test-Path $petSrc)) {
   $fallbacks = @(
     "D:\YIERBUBU\yierbubu.exe",
     (Join-Path $env:LOCALAPPDATA "YIERBUBU\yierbubu.exe")
@@ -58,7 +61,7 @@ if (-not (Test-Path $petSrc)) {
   }
 }
 if (-not (Test-Path $petSrc)) {
-  Write-Error "Companion pet exe missing. Place at pet\bin\yierbubu.exe"
+  Write-Error "Companion pet exe missing. Run scripts\fetch_pet.ps1 or install YIERBUBU."
 }
 
 Write-Host "Dist: $dist"
