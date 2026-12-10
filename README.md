@@ -16,6 +16,7 @@
 - TSF + **librime** + 雾凇词库（schema `yierbubu`）
 - 横向候选条（贴光标，类似微软拼音）
 - Shift 中英；Shift+字母 / Caps 临时英文大小写
+- 按键手感对齐微软拼音：Space 上屏候选，Enter 上屏原文，↑↓ 换候选，←→ 移光标，-/= 翻页
 - 中文标点；小键盘数字/运算符
 - 用户词库记频（`%APPDATA%\YIERBUBU-ime`）
 

@@ -2,7 +2,7 @@
 # Diagnose YIERBUBU IME install / switch issues.
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
-$Dll = Join-Path $Root "build\dist5\yierbubu_ime.dll"
+$Dll = Join-Path $Root "build\dist6\yierbubu_ime.dll"
 $Clsid = 'HKCU:\SOFTWARE\Classes\CLSID\{7E8B9C0D-1A2B-4C5D-9E8F-0A1B2C3D4E5F}'
 $Tip = '0804:{7E8B9C0D-1A2B-4C5D-9E8F-0A1B2C3D4E5F}{F1E2D3C4-B5A6-9788-7654-3210FEDCBA98}'
 $UserDir = Join-Path $env:APPDATA 'YIERBUBU-ime'

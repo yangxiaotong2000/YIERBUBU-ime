@@ -1,8 +1,8 @@
 #Requires -Version 5.1
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Dll = Join-Path $Root "build\dist5\yierbubu_ime.dll"
-$HostExe = Join-Path $Root "build\dist5\register_host.exe"
+$Dll = Join-Path $Root "build\dist6\yierbubu_ime.dll"
+$HostExe = Join-Path $Root "build\dist6\register_host.exe"
 if (-not (Test-Path $HostExe)) {
   $HostExe = Join-Path $Root "build\Release\register_host.exe"
 }

@@ -437,28 +437,42 @@ void TextService::HandleKey(ITfContext* pic, WPARAM wParam, BOOL* pfEaten) {
         return;
     }
 
+    // Microsoft-style navigation while composing.
     if (wParam == VK_LEFT) {
-        engine_.MoveHighlight(-1);
+        engine_.MoveCaret(-1);
         *pfEaten = TRUE;
+        UpdateCompositionText(pic);
         UpdateCandidateUi(pic);
         return;
     }
     if (wParam == VK_RIGHT) {
-        engine_.MoveHighlight(1);
+        engine_.MoveCaret(1);
+        *pfEaten = TRUE;
+        UpdateCompositionText(pic);
+        UpdateCandidateUi(pic);
+        return;
+    }
+    if (wParam == VK_UP) {
+        engine_.MoveCandidate(-1);
         *pfEaten = TRUE;
         UpdateCandidateUi(pic);
         return;
     }
-    // Page flip while composing: PgUp/PgDn, ↑/↓, -/=, ,/., [/]
-    if (wParam == VK_PRIOR || wParam == VK_UP ||
-        wParam == VK_OEM_MINUS || wParam == VK_OEM_COMMA || wParam == VK_OEM_4) {
+    if (wParam == VK_DOWN) {
+        engine_.MoveCandidate(1);
+        *pfEaten = TRUE;
+        UpdateCandidateUi(pic);
+        return;
+    }
+    // Page: PgUp/PgDn and unshifted -/= (Shift+-/_ and Shift+=/+ stay punctuation).
+    const bool shiftHeld = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+    if (wParam == VK_PRIOR || (wParam == VK_OEM_MINUS && !shiftHeld)) {
         engine_.ChangePage(-1);
         *pfEaten = TRUE;
         UpdateCandidateUi(pic);
         return;
     }
-    if (wParam == VK_NEXT || wParam == VK_DOWN ||
-        wParam == VK_OEM_PLUS || wParam == VK_OEM_PERIOD || wParam == VK_OEM_6) {
+    if (wParam == VK_NEXT || (wParam == VK_OEM_PLUS && !shiftHeld)) {
         engine_.ChangePage(1);
         *pfEaten = TRUE;
         UpdateCandidateUi(pic);
@@ -477,29 +491,54 @@ void TextService::HandleKey(ITfContext* pic, WPARAM wParam, BOOL* pfEaten) {
         return;
     }
     if (wParam == VK_DELETE) {
-        // Delete during compose → cancel composition (don't punch holes in the app).
+        engine_.DeleteForward();
+        *pfEaten = TRUE;
+        UpdateCompositionText(pic);
+        UpdateCandidateUi(pic);
+        return;
+    }
+    if (wParam == VK_HOME) {
+        engine_.CaretHome();
+        *pfEaten = TRUE;
+        UpdateCompositionText(pic);
+        UpdateCandidateUi(pic);
+        return;
+    }
+    if (wParam == VK_END) {
+        engine_.CaretEnd();
+        *pfEaten = TRUE;
+        UpdateCompositionText(pic);
+        UpdateCandidateUi(pic);
+        return;
+    }
+    if (wParam == VK_ESCAPE) {
         engine_.Escape();
         *pfEaten = TRUE;
         UpdateCompositionText(pic);
         UpdateCandidateUi(pic);
         return;
     }
-    if (wParam == VK_ESCAPE || wParam == VK_HOME || wParam == VK_END) {
-        engine_.Escape();
-        *pfEaten = TRUE;
-        UpdateCompositionText(pic);
-        UpdateCandidateUi(pic);
-        return;
-    }
-    if (wParam == VK_SPACE || wParam == VK_RETURN) {
+    if (wParam == VK_SPACE) {
         if (engine_.ConfirmFirst()) {
             *pfEaten = TRUE;
             CommitAndClear(pic);
             UpdateCandidateUi(pic);
         } else {
-            // Still eat to avoid app inserting a space into half-composed text.
             *pfEaten = TRUE;
         }
+        return;
+    }
+    if (wParam == VK_RETURN) {
+        // Microsoft-style: Enter commits raw pinyin/ASCII, not the Chinese candidate.
+        *pfEaten = TRUE;
+        if (engine_.ConfirmRaw()) {
+            CommitAndClear(pic);
+        } else if (engine_.composing()) {
+            const std::wstring raw = engine_.preedit();
+            engine_.Escape();
+            if (!raw.empty()) CommitRawText(pic, raw);
+        }
+        UpdateCandidateUi(pic);
         return;
     }
     // Main-row 1-9 select; 0 types digit (same idea as numpad).

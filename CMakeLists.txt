@@ -10,7 +10,7 @@ if(NOT EXISTS "${RIME_ROOT}/include/rime_api.h")
 endif()
 
 # Stable output path — register/install always use build/dist
-set(YIERBUBU_OUT "${CMAKE_BINARY_DIR}/dist5")
+set(YIERBUBU_OUT "${CMAKE_BINARY_DIR}/dist6")
 
 add_library(yierbubu_ime SHARED
   tsf/dllmain.cpp

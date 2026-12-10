@@ -22,10 +22,17 @@ public:
     bool PushKey(int keycode, int mask = 0); // ASCII / punct key into Rime
     bool Backspace();
     bool Select(size_t index);
-    bool ConfirmFirst();
+    bool ConfirmFirst(); // Space → highlighted candidate
+    bool ConfirmRaw();   // Enter → commit raw pinyin / ASCII (Microsoft-style)
     bool Escape();
-    bool MoveHighlight(int delta); // -1 left, +1 right
-    bool ChangePage(int delta);    // -1 prev page, +1 next page
+    bool MoveCaret(int delta);     // ←/→ in composition (-1/+1)
+    bool MoveCandidate(int delta); // ↑/↓ highlight (-1/+1)
+    bool ChangePage(int delta);    // Page_Up/Down (-1/+1)
+    bool CaretHome();
+    bool CaretEnd();
+    bool DeleteForward();
+    // Old name: Left/Right → caret in Rime.
+    bool MoveHighlight(int delta) { return MoveCaret(delta); }
     bool SetAsciiMode(bool ascii);
     bool SetAsciiPunct(bool ascii);
     bool has_prev_page() const { return has_prev_page_; }

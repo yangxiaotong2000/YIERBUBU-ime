@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
-$exe = Join-Path $Root "build\dist5\rime_smoke.exe"
+$exe = Join-Path $Root "build\dist6\rime_smoke.exe"
 if (-not (Test-Path $exe)) { Write-Error "rime_smoke.exe not found. Run scripts\build.ps1 first." }
 
 $tmpUser = Join-Path $env:TEMP ("YIERBUBU-ime-smoke-" + [guid]::NewGuid().ToString("N"))

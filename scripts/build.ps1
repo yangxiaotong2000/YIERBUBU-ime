@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Build = Join-Path $Root "build"
-$Dist = Join-Path $Build "dist5"
+$Dist = Join-Path $Build "dist6"
 
 & (Join-Path $PSScriptRoot "fetch_deps.ps1")
 

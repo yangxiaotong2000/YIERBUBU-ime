@@ -27,11 +27,17 @@ std::wstring Utf8ToWide(const char* utf8) {
 }
 
 constexpr int kXK_BackSpace = 0xff08;
+constexpr int kXK_Return = 0xff0d;
 constexpr int kXK_Escape = 0xff1b;
+constexpr int kXK_Home = 0xff50;
 constexpr int kXK_Left = 0xff51;
+constexpr int kXK_Up = 0xff52;
 constexpr int kXK_Right = 0xff53;
+constexpr int kXK_Down = 0xff54;
 constexpr int kXK_Prior = 0xff55; // Page_Up
 constexpr int kXK_Next = 0xff56;  // Page_Down
+constexpr int kXK_End = 0xff57;
+constexpr int kXK_Delete = 0xffff;
 constexpr int kXK_space = 0x0020;
 
 RimeApi* Api() { return rime_get_api(); }
@@ -149,15 +155,28 @@ bool RimeEngine::ConfirmFirst() {
     return !last_commit_.empty() || !composing();
 }
 
+bool RimeEngine::ConfirmRaw() {
+    if (!ready_) return false;
+    last_commit_.clear();
+    ProcessKey(kXK_Return);
+    return !last_commit_.empty();
+}
+
 bool RimeEngine::Escape() {
     ProcessKey(kXK_Escape);
     Clear();
     return true;
 }
 
-bool RimeEngine::MoveHighlight(int delta) {
+bool RimeEngine::MoveCaret(int delta) {
     if (delta < 0) return ProcessKey(kXK_Left);
     if (delta > 0) return ProcessKey(kXK_Right);
+    return false;
+}
+
+bool RimeEngine::MoveCandidate(int delta) {
+    if (delta < 0) return ProcessKey(kXK_Up);
+    if (delta > 0) return ProcessKey(kXK_Down);
     return false;
 }
 
@@ -166,6 +185,10 @@ bool RimeEngine::ChangePage(int delta) {
     if (delta > 0) return ProcessKey(kXK_Next);
     return false;
 }
+
+bool RimeEngine::CaretHome() { return ProcessKey(kXK_Home); }
+bool RimeEngine::CaretEnd() { return ProcessKey(kXK_End); }
+bool RimeEngine::DeleteForward() { return ProcessKey(kXK_Delete); }
 
 bool RimeEngine::SetAsciiMode(bool ascii) {
     if (!ready_) return false;
